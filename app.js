@@ -1,7 +1,13 @@
 const express = require("express");
+const client = require("prom-client");
 
 const app = express();
 app.use(express.json());
+
+// --- Prometheus metrics setup (Q3b) ---
+const register = new client.Registry();
+register.setDefaultLabels({ app: "inventory-api" });
+client.collectDefaultMetrics({ register });
 
 // Helper: a value is valid only if it is a non-negative whole number
 function isNonNegativeInteger(value) {
@@ -38,6 +44,12 @@ app.post("/stock", (req, res) => {
     sold,
     remaining: quantity - sold,
   });
+});
+
+// (Q3b) Prometheus metrics endpoint
+app.get("/metrics", async (req, res) => {
+  res.set("Content-Type", register.contentType);
+  res.end(await register.metrics());
 });
 
 module.exports = app;

@@ -1,0 +1,11 @@
+groups:
+  - name: application_alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="inventory_api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Inventory API is down"
+          description: "The inventory_api target has been unreachable for more than 30 seconds."
