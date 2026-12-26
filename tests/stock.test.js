@@ -7,7 +7,7 @@ describe("POST /stock", () => {
     const res = await request(app).post("/stock").send({ quantity: 100, sold: 40 });
 
     expect(res.statusCode).toBe(200);
-    expect(res.body.remaining).toBe(99);
+    expect(res.body.remaining).toBe(60);
   });
 
   // Invalid case: sold is greater than quantity -> HTTP 400
@@ -18,4 +18,5 @@ describe("POST /stock", () => {
     expect(res.body).toHaveProperty("error");
   });
 });
+
 
